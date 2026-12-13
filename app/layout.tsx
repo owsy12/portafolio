@@ -35,7 +35,7 @@ const geistMono = localFont({
 });
 
 const description =
-  'Estudiante de Ingeniería de Software en la Universidad Veracruzana. Desarrollo aplicaciones web y de escritorio con Java, C#/.NET, JavaScript y React, y cuatro de mis proyectos se pueden probar en el sitio. Disponible para empleo remoto de medio tiempo.';
+  'Estudiante de Ingeniería de Software en la Universidad Veracruzana. Desarrollo aplicaciones web y de escritorio con Java, C#/.NET, JavaScript y React, y cuatro de mis proyectos se pueden probar en el sitio. Disponible para prácticas profesionales o un puesto junior, en remoto o en Xalapa.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

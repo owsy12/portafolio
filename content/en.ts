@@ -6,7 +6,7 @@ export const en = {
   headline: 'Full-Stack · Java · C#/.NET · React',
   pitch:
     'I build web and desktop applications with Java, C#/.NET, JavaScript and React. I have already delivered paid software that around 200 people have used, and four of my projects can be tried right on this site.',
-  availability: 'Open to work · part-time · remote',
+  availability: 'Open to work · remote or Xalapa, Mexico',
   hours: '20–25 hours per week remote (UTC−6). Paid internships also full-time, remote or in Xalapa.',
   looking: 'Junior, trainee, paid internships and freelance projects',
   education: 'B.Sc. in Software Engineering, Universidad Veracruzana (expected graduation: December 2027)',

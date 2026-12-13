@@ -15,7 +15,7 @@ export const site = {
   // Fecha de la última revisión del contenido (se muestra en «Ahora mismo» y en el pie)
   updated: 'diciembre de 2026',
   availability: {
-    short: 'Disponible · medio tiempo · remoto',
+    short: 'Disponible · remoto o en Xalapa',
     hours: '20–25 horas por semana',
     mode: 'Remoto desde México (UTC−6)',
     looking: ['Junior', 'Trainee', 'Prácticas profesionales remuneradas', 'Proyectos freelance'],
@@ -92,7 +92,7 @@ export const skills: { group: string; items: { name: string; where: string }[] }
       { name: 'Jest + Supertest', where: 'API REST' },
       { name: 'Git / GitHub en equipo', where: 'Todos' },
       { name: 'UML / ICONIX', where: 'SGPP' },
-      { name: 'Desarrollo con IA (Claude)', where: 'Aventura Captura 2D' },
+      { name: 'Desarrollo con IA (Claude)', where: 'Aventura Captura 2D, Eminus Notify' },
       { name: 'Docker Compose (levantar entornos)', where: 'Pasadena, Propify' },
     ],
   },
