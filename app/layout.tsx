@@ -19,15 +19,23 @@ const geist = localFont({
   weight: '100 900',
   display: 'swap',
 });
+/* Titan One (OFL 1.1): solo para el nombre, el logotipo con estilo de pegatina. */
+const titan = localFont({
+  src: './fonts/titan-one-latin-400-normal.woff2',
+  variable: '--font-titan',
+  weight: '400',
+  display: 'swap',
+});
 const geistMono = localFont({
   src: './fonts/GeistMono-Variable.woff2',
   variable: '--font-geist-mono',
   weight: '100 900',
   display: 'swap',
+  preload: false,
 });
 
 const description =
-  'Estudiante de Ingeniería de Software en la Universidad Veracruzana. Desarrollo aplicaciones web y de escritorio con Java, C#/.NET, JavaScript y React. Disponible para empleo remoto de medio tiempo.';
+  'Estudiante de Ingeniería de Software en la Universidad Veracruzana. Desarrollo aplicaciones web y de escritorio con Java, C#/.NET, JavaScript y React, y cuatro de mis proyectos se pueden probar en el sitio. Disponible para empleo remoto de medio tiempo.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -35,8 +43,8 @@ export const metadata: Metadata = {
   description,
   applicationName: `${site.shortName} · Portafolio`,
   authors: [{ name: site.name, url: site.github }],
-  keywords: ['desarrollador junior', 'Java', 'C#', '.NET', 'React', 'JavaScript', 'Firebase', 'Xalapa', 'remoto', 'México', 'portafolio'],
-  alternates: { canonical: '/' },
+  keywords: ['desarrollador junior', 'full stack', 'Java', 'C#', '.NET', 'React', 'JavaScript', 'Firebase', 'Xalapa', 'remoto', 'México', 'portafolio'],
+  alternates: { canonical: '/', languages: { 'es-MX': '/', en: '/en' } },
   openGraph: {
     type: 'website',
     locale: 'es_MX',
@@ -52,16 +60,29 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#12120f',
-  colorScheme: 'dark',
+  themeColor: '#fbfbfa',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
 };
 
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Xalapa', addressRegion: 'Veracruz', addressCountry: 'MX' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: site.education.school },
+  sameAs: [site.github, site.linkedin],
+  knowsAbout: ['Java', 'C#', '.NET', 'JavaScript', 'React', 'SQL', 'Firebase'],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-MX" className={`${instrument.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang="es-MX" className={`${instrument.variable} ${geist.variable} ${titan.variable} ${geistMono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#contenido"
@@ -74,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </body>
     </html>
   );

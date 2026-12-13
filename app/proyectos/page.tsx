@@ -1,36 +1,34 @@
 import type { Metadata } from 'next';
 import { projects } from '@/content/projects';
-import { ProjectRow } from '@/components/ProjectRow';
+import { ProjectCard } from '@/components/ProjectCard';
+import { ProjectFilter } from '@/components/ProjectFilter';
 
 export const metadata: Metadata = {
   title: 'Proyectos',
-  description: 'Proyectos de software de Oswaldo Cobos: proyectos para clientes, individuales y académicos en equipo.',
+  description: 'Proyectos de software de Oswaldo Cobos: trabajo pagado para un cliente, proyectos propios y proyectos en equipo, varios con demo.',
   alternates: { canonical: '/proyectos' },
 };
 
-const groups = [
-  { id: 'clientes', title: 'Proyectos para clientes' },
-  { id: 'propios', title: 'Proyectos individuales' },
-  { id: 'equipo', title: 'Proyectos académicos en equipo' },
-] as const;
+const FILTERS = ['Con demo', 'Cliente real', 'Web', 'Escritorio', 'Backend', 'Personal', 'Académico'];
 
 export default function ProjectsPage() {
+  const items = projects.map((p, i) => ({
+    slug: p.slug,
+    tags: [...p.categories, ...(p.demo ? ['Con demo'] : [])],
+    node: <ProjectCard project={p} headingLevel={2} priority={i < 2} />,
+  }));
   return (
-    <div className="container-x max-w-[56rem] pb-24 pt-14 md:pt-20">
-      <h1 className="font-serif text-[clamp(2.75rem,7vw,4rem)] leading-none">Proyectos</h1>
-      <p className="mt-4 max-w-[40rem] text-lg leading-relaxed text-fg-2">
-        Cada proyecto detalla mi participación y la evidencia que la respalda.
-      </p>
-      {groups.map(g => (
-        <section key={g.id} className="mt-14" aria-labelledby={`g-${g.id}`}>
-          <h2 id={`g-${g.id}`} className="font-serif text-2xl italic">{g.title}</h2>
-          <ul className="mt-4 space-y-2">
-            {projects.filter(p => p.group === g.id).map(p => (
-              <li key={p.slug}><ProjectRow project={p} /></li>
-            ))}
-          </ul>
-        </section>
-      ))}
+    <div className="container-x pb-28 pt-14 sm:pt-20">
+      <header className="max-w-[46rem]">
+        <p className="eyebrow">Proyectos</p>
+        <h1 className="display-l mt-2">Todo lo que vale la pena <span className="accent-serif">enseñar</span>.</h1>
+        <p className="lead mt-4">
+          En cada página explico qué parte hice yo y cómo se puede comprobar. Los que tienen demo se prueban en el navegador.
+        </p>
+      </header>
+      <div className="mt-10">
+        <ProjectFilter filters={FILTERS} items={items} />
+      </div>
     </div>
   );
 }

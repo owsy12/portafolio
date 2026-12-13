@@ -37,7 +37,7 @@ export type Project = {
   decisions: { title: string; text: string }[];
   cover?: string;
   coverAlt?: string;
-  coverStyle?: 'screenshot' | 'pixel' | 'mobile';
+  coverStyle?: 'screenshot' | 'pixel' | 'mobile' | 'logo';
   gallery: GalleryImage[];
   demo: DemoKind;
   demoNote?: string;
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     status: 'Prototipo funcional',
     categories: ['Web', 'Full-Stack', 'Personal'],
     team: 'Desarrollo individual',
-    role: 'Diseño, desarrollo y documentación',
+    role: 'Diseño, código y documentación, todo por mi cuenta',
     summary:
       'Aplicación web que diseñé y programé solo para un centro nocturno: reservar mesas por fecha, controlar llegadas, abrir cuentas por código QR y registrar comandas, con una vista distinta para cada rol del personal. Quedó como prototipo funcional; el negocio no llegó a implementarlo.',
     problem:
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     ],
     demo: 'descuke',
     demoNote:
-      'Es el código real de la aplicación. La conexión a Firebase se reemplazó por una base de datos simulada en el navegador con nombres, reservas y productos ficticios. Los cambios se eliminan al cerrar la pestaña.',
+      'Es el código real de la aplicación. La conexión a Firebase se reemplazó por una base de datos simulada en tu navegador con nombres, reservas y productos ficticios. Lo que hagas se borra al cerrar la pestaña.',
     notes: ['El proyecto no llegó a implementarse en el negocio.', 'La demo usa un catálogo ficticio y no incluye el logo ni los datos del negocio.'],
     group: 'propios',
     timeline: [
@@ -156,13 +156,13 @@ export const projects: Project[] = [
     tagline: 'Aplicaciones de práctica de examen para un centro de formación',
     year: '2025',
     kind: 'cliente',
-    kindLabel: 'Cliente real',
+    kindLabel: 'Cliente real · trabajo pagado',
     status: 'Entregado y en uso',
     categories: ['Escritorio', 'Cliente real'],
     team: 'Desarrollo individual',
     role: 'Requerimientos con el cliente, desarrollo y entrega',
     summary:
-      'Dos aplicaciones de escritorio en C# y WPF para que los aspirantes del Centro de Formación Juan de Zumárraga (Perote, Veracruz) practiquen el EXANI-I, examen de ingreso a nivel superior, y la evaluación USICAMM de admisión docente, con tiempo límite y resultados al terminar. El centro los sigue usando.',
+      'Dos aplicaciones de escritorio en C# y WPF para que los aspirantes del Centro de Formación Juan de Zumárraga (Perote, Veracruz) practiquen el EXANI-I, examen de ingreso a nivel superior, y la evaluación USICAMM de admisión docente, con tiempo límite y resultados al terminar. Los hice en un mes y los han usado alrededor de 200 aspirantes; el centro los sigue usando.',
     problem:
       'El centro prepara aspirantes para el examen de ingreso a la universidad y para la admisión a la carrera docente. Necesitaba una herramienta propia para que practicaran con reactivos del tipo que aparece en el examen y con el mismo límite de tiempo.',
     goals: [
@@ -188,10 +188,10 @@ export const projects: Project[] = [
       ],
     },
     contributions: [
-      'Levanté los requerimientos directamente con el cliente.',
+      'Fue un encargo pagado: levanté los requerimientos directamente con el cliente.',
       'Desarrollé ambas aplicaciones de forma individual, de la interfaz a la lógica de calificación.',
       'Diseñé el modelo de preguntas de USICAMM para soportar tres tipos de reactivo con una sola vista y plantillas distintas.',
-      'Capturé los bancos de preguntas en JSON (113 y 91 reactivos) y entregué el software funcionando; el centro lo sigue usando con sus aspirantes.',
+      'Capturé los bancos de preguntas en JSON (113 y 91 reactivos) y entregué el software funcionando en un mes; lo han usado alrededor de 200 aspirantes.',
     ],
     evidence: {
       text: 'El código pertenece al cliente y no está publicado. Revisé ambos proyectos completos para escribir esta página; la recreación de arriba sigue sus vistas XAML y su lógica, pero usa preguntas de ejemplo en lugar del banco real.',
@@ -404,7 +404,7 @@ export const projects: Project[] = [
     kindLabel: 'Académico · equipo',
     status: 'Prototipo de interfaz',
     categories: ['Escritorio', 'Académico'],
-    team: 'Equipo de cuatro personas; mi participación fue el frontend (vistas)',
+    team: 'Equipo de cuatro personas; mi parte fue solo el frontend (las vistas)',
     role: 'Vistas del cliente en .NET MAUI',
     summary:
       'Plataforma para escuchar música, crear playlists y seguir a otros usuarios. El backend se dividió en microservicios (FastAPI y Go) con PostgreSQL y MongoDB; yo construí las vistas del cliente.',
@@ -555,6 +555,86 @@ export const projects: Project[] = [
     featured: false,
   },
 
+
+  // ───────────────────────────────────────────────────────── EMINUS NOTIFY
+  {
+    slug: 'eminus-notify',
+    title: 'Eminus Notify',
+    tagline: 'Bot de Telegram que revisa Eminus por ti cada 30 minutos',
+    cover: '/projects/eminus-notify/logo.webp',
+    coverAlt: 'Logotipo de Eminus Notify: un globo de mensaje azul con una campana de notificación roja',
+    coverStyle: 'logo',
+    year: '2026',
+    kind: 'personal',
+    kindLabel: 'Proyecto individual · en uso',
+    status: 'En uso · 22 personas',
+    categories: ['Backend', 'Personal', 'IA'],
+    team: 'Desarrollo individual, con apoyo de Claude (IA) para automatizar partes del código',
+    role: 'Idea, desarrollo, despliegue y operación',
+    summary:
+      'Bot de Telegram para estudiantes de la Universidad Veracruzana. Cada 30 minutos revisa Eminus, la plataforma educativa de la universidad, con la sesión de cada usuario y le envía notificaciones por Telegram. Lo uso yo y otras 21 personas.',
+    problem:
+      'Para enterarse de lo que cambia en Eminus hay que entrar a revisar una y otra vez. El bot hace esa revisión de forma automática y avisa por un canal que todos ya tienen abierto: Telegram.',
+    goals: [
+      'Revisar Eminus de forma periódica sin que el usuario tenga que entrar.',
+      'Que cada usuario se registre una sola vez con su matrícula y contraseña.',
+      'Guardar las credenciales de forma segura.',
+      'Funcionar sin supervisión en un servidor.',
+    ],
+    features: [
+      'Revisión automática de Eminus cada 30 minutos.',
+      'Registro desde Telegram con matrícula y contraseña, una sola vez.',
+      'Inicio de sesión automático con el token que genera el propio Eminus.',
+      'Token y contraseña guardados cifrados.',
+      'Varios usuarios atendidos en paralelo.',
+      'Corre como servicio del sistema en Linux.',
+    ],
+    stack: ['Python', 'Playwright', 'Chromium', 'HTTPX', 'Cryptography', 'SQLite3', 'tzdata', 'threading', 'systemd'],
+    architecture: {
+      text:
+        'Un proceso de Python que corre como servicio de systemd. Atiende a varios usuarios con hilos, usa Playwright con Chromium y HTTPX para comunicarse con Eminus, guarda los datos en SQLite y cifra el token y la contraseña con la biblioteca Cryptography.',
+      layers: [
+        { label: 'Interfaz', nodes: [{ name: 'Bot de Telegram', detail: 'registro y notificaciones', mine: true }] },
+        { label: 'Lógica', nodes: [{ name: 'Revisión cada 30 min', detail: 'hilos por usuario', mine: true }, { name: 'Sesión en Eminus', detail: 'Playwright + Chromium, HTTPX', mine: true }] },
+        { label: 'Datos', nodes: [{ name: 'SQLite3', mine: true }, { name: 'Cifrado', detail: 'token y contraseña con Cryptography', mine: true }] },
+        { label: 'Operación', nodes: [{ name: 'Servicio systemd', detail: 'arranca y se mantiene solo', mine: true }] },
+      ],
+    },
+    contributions: [
+      'Tuve la idea y desarrollé el bot de forma individual; usé Claude para automatizar partes del código, y entiendo y mantengo todo lo que hace.',
+      'Implementé el inicio de sesión automático con el token que genera Eminus a partir de la matrícula y contraseña del usuario.',
+      'Cifré el token y la contraseña antes de guardarlos en SQLite.',
+      'Lo desplegué como servicio de systemd y lo mantengo en uso: hoy lo usamos 22 personas.',
+    ],
+    evidence: {
+      text: 'El código no está publicado porque maneja credenciales de los usuarios. Puedo mostrarlo funcionando en una entrevista.',
+      links: [],
+    },
+    decisions: [
+      {
+        title: 'Credenciales siempre cifradas',
+        text: 'El bot necesita volver a iniciar sesión por cada usuario, así que guarda su token y su contraseña, pero nunca en texto plano: los dos van cifrados.',
+      },
+      {
+        title: 'Telegram como interfaz',
+        text: 'En lugar de hacer una app, el bot vive en Telegram: los usuarios no instalan nada nuevo y las notificaciones llegan a un lugar que ya revisan.',
+      },
+      {
+        title: 'Un servicio del sistema',
+        text: 'Correrlo con systemd hace que el bot arranque solo con el servidor y se recupere sin que yo tenga que estar pendiente.',
+      },
+    ],
+    gallery: [],
+    demo: null,
+    notes: [
+      'Eminus es la plataforma educativa de la Universidad Veracruzana. Este bot es un proyecto personal, no un servicio oficial de la universidad.',
+      'El bot tiene términos y condiciones que cada usuario acepta, y su uso no va contra las políticas de la universidad.',
+    ],
+    group: 'propios',
+    timeline: [{ when: 'oct 2026', what: 'Primera versión en uso.' }],
+    featured: false,
+  },
+
   // ───────────────────────────────────────────────────────── AVENTURA CAPTURA 2D
   {
     slug: 'aventura-captura-2d',
@@ -568,15 +648,15 @@ export const projects: Project[] = [
     team: 'Individual, con Claude (de Anthropic) como asistente de IA',
     role: 'Dirección del desarrollo con IA: especificación, prompts y verificación',
     summary:
-      'Juego de rol en pixel art construido con vibe coding: definí el juego y sus etapas, y Claude, el asistente de IA de Anthropic, escribió el código bajo mi dirección. El resultado son unas 6,900 líneas de GDScript, contenido original y tres suites de pruebas automatizadas que pasan.',
-    problem: 'Evaluar cómo llevar un proyecto extenso con asistencia de IA manteniendo el control: que el resultado funcione, esté organizado y se pueda verificar.',
+      'Juego de rol en pixel art construido con vibe coding: yo definí el juego y sus etapas, y Claude, el asistente de IA de Anthropic, escribió el código bajo mi dirección. El resultado son unas 6,900 líneas de GDScript, contenido original y tres suites de pruebas automatizadas que pasan.',
+    problem: 'Quería comprobar hasta dónde puedo llevar un proyecto grande trabajando con IA sin perder el control: que el resultado funcione, que esté organizado y que se pueda verificar, en lugar de aceptar código que no entiendo.',
     goals: [
       'Construir el juego por etapas jugables, cada una con un alcance cerrado.',
       'Mantener separados los datos (especies, movimientos, tipos, objetos) y el código.',
       'Cubrir la lógica con pruebas automatizadas que se puedan volver a correr.',
     ],
     features: [
-      'Movimiento por casillas, interiores, transiciones y compañero que sigue al jugador.',
+      'Movimiento por casillas, interiores, transiciones y compañero que te sigue.',
       'Criaturas visibles en la hierba alta con rareza, tamaños y carácter propio.',
       'Captura por lanzamiento con círculo de precisión.',
       'Combate por turnos con 18 tipos, estados, críticos, experiencia y evoluciones.',
@@ -652,7 +732,7 @@ export const projects: Project[] = [
     kindLabel: 'Académico · equipo',
     status: 'Completado',
     categories: ['Escritorio', 'Académico'],
-    team: 'Equipo de cuatro personas; mi participación fue el frontend (vistas)',
+    team: 'Equipo de cuatro personas; mi parte fue solo el frontend (las vistas)',
     role: 'Todas las vistas del cliente (WPF) y documentación técnica',
     summary:
       'Sistema de escritorio para controlar productos, proveedores, reservas, movimientos de entrada y salida, y reportes. Se compone de un cliente WPF, un servidor con servicios WCF y una biblioteca de clases compartida.',
@@ -674,7 +754,7 @@ export const projects: Project[] = [
       ],
     },
     contributions: [
-      'Desarrollé todas las vistas del cliente en WPF: 30 pantallas en XAML.',
+      'Hice todas las vistas del cliente en WPF: 30 pantallas en XAML.',
       'Inicio de sesión y menús principales para administrador y empleado.',
       'Productos: registrar, consultar (vista de administrador y de empleado) y modificar.',
       'Proveedores, usuarios, reservas de productos, entradas y salidas, historial de movimientos, reportes por periodo y su vista previa.',

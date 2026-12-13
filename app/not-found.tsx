@@ -2,13 +2,13 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <div className="container-x flex min-h-[60dvh] max-w-[44rem] flex-col justify-center py-20">
-      <p className="text-sm text-muted">Error 404</p>
-      <h1 className="mt-3 font-serif text-5xl md:text-6xl">Página no encontrada</h1>
-      <p className="mt-4 text-lg text-fg-2">Puede que el enlace esté mal escrito o que la página ya no exista.</p>
-      <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
-        <Link href="/" className="link">Ir al inicio</Link>
-        <Link href="/proyectos" className="link">Ver proyectos</Link>
+    <div className="container-x flex min-h-[64dvh] max-w-[44rem] flex-col items-center justify-center py-24 text-center">
+      <p className="eyebrow">Error 404</p>
+      <h1 className="display-l mt-3">Aquí no hay <span className="accent-serif">nada</span>.</h1>
+      <p className="lead mt-4">Puede que el enlace esté mal escrito o que la página ya no exista.</p>
+      <p className="mt-8 flex flex-wrap justify-center gap-3">
+        <Link href="/" className="btn btn-primary">Ir al inicio</Link>
+        <Link href="/proyectos" className="btn btn-ghost">Ver proyectos</Link>
       </p>
     </div>
   );

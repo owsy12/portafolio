@@ -6,13 +6,14 @@ import type { GalleryImage } from '@/content/projects';
 
 type Sized = GalleryImage & { w: number; h: number };
 
-// Galería con visor. Cada miniatura es un enlace a la imagen completa, así que funciona sin JavaScript.
+// Carrusel con desplazamiento por pasos y visor a pantalla completa.
+// Cada miniatura es un enlace a la imagen, así que funciona sin JavaScript.
 export function Gallery({ images }: { images: Sized[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const trackRef = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
-  const desktop = images.filter(i => !i.mobile);
-  const mobile = images.filter(i => i.mobile);
-  const all = [...desktop, ...mobile];
+  const [edges, setEdges] = useState({ start: true, end: false });
+  const all = [...images.filter(i => !i.mobile), ...images.filter(i => i.mobile)];
 
   const open = (i: number) => (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -24,9 +25,8 @@ export function Gallery({ images }: { images: Sized[] }) {
 
   useEffect(() => {
     const dlg = dialogRef.current;
-    if (!dlg) return;
     const onKey = (e: KeyboardEvent) => {
-      if (!dlg.open) return;
+      if (!dlg?.open) return;
       if (e.key === 'ArrowRight') go(1);
       if (e.key === 'ArrowLeft') go(-1);
     };
@@ -34,42 +34,67 @@ export function Gallery({ images }: { images: Sized[] }) {
     return () => document.removeEventListener('keydown', onKey);
   }, [go]);
 
+  useEffect(() => {
+    const t = trackRef.current;
+    if (!t) return;
+    const update = () => setEdges({ start: t.scrollLeft < 8, end: t.scrollLeft + t.clientWidth > t.scrollWidth - 8 });
+    update();
+    t.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => { t.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+  }, []);
+
+  const scroll = (d: number) => {
+    const t = trackRef.current;
+    if (t) t.scrollBy({ left: d * t.clientWidth * 0.8, behavior: 'smooth' });
+  };
+
   const current = all[index];
 
   return (
-    <>
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {desktop.map((img, i) => (
-          <li key={img.src} className={i === 0 && desktop.length % 2 === 1 ? 'sm:col-span-2' : ''}>
-            <Thumb img={img} onClick={open(i)} />
+    <div>
+      <ul ref={trackRef} className="no-scrollbar -mx-5 flex snap-x snap-mandatory items-end gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 sm:mx-0 sm:scroll-px-0 sm:px-0">
+        {all.map((img, i) => (
+          <li key={img.src} className={`shrink-0 snap-start ${img.mobile ? 'w-[min(14rem,55vw)]' : 'w-[min(40rem,84vw)]'}`}>
+            <figure>
+              <a
+                href={img.src}
+                onClick={open(i)}
+                className="group block overflow-hidden rounded-2xl border border-line bg-surface-2"
+                aria-label={`Ampliar: ${img.alt}`}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  width={img.w}
+                  height={img.h}
+                  sizes={img.mobile ? '224px' : '(min-width: 768px) 640px, 84vw'}
+                  className={`h-auto w-full transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.02] ${img.pixel ? 'pixelated' : ''}`}
+                />
+              </a>
+              {img.caption && <figcaption className="mt-2.5 text-sm text-muted">{img.caption}</figcaption>}
+            </figure>
           </li>
         ))}
       </ul>
-      {mobile.length > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-4">
-          {mobile.map((img, i) => (
-            <li key={img.src} className="w-[min(16rem,70vw)]">
-              <Thumb img={img} onClick={open(desktop.length + i)} />
-            </li>
-          ))}
-        </ul>
+      {all.length > 1 && (
+        <div className="mt-4 flex justify-end gap-2">
+          <button type="button" onClick={() => scroll(-1)} disabled={edges.start} className="btn btn-ghost btn-sm h-10 w-10 !p-0 disabled:opacity-35" aria-label="Capturas anteriores">←</button>
+          <button type="button" onClick={() => scroll(1)} disabled={edges.end} className="btn btn-ghost btn-sm h-10 w-10 !p-0 disabled:opacity-35" aria-label="Capturas siguientes">→</button>
+        </div>
       )}
 
       <dialog
         ref={dialogRef}
-        className="m-auto max-h-[100dvh] w-full max-w-[100vw] bg-transparent p-0 backdrop:bg-black/85 backdrop:backdrop-blur-sm"
+        className="theme-dark m-auto max-h-[100dvh] w-full max-w-[100vw] bg-transparent p-0 backdrop:bg-black/85 backdrop:backdrop-blur-md"
         onClick={e => { if (e.target === dialogRef.current) dialogRef.current?.close(); }}
         aria-label="Visor de imágenes"
       >
         {current && (
           <div className="mx-auto flex max-w-6xl flex-col gap-3 p-3 sm:p-6">
             <div className="flex items-center justify-between gap-3 text-sm text-fg-2">
-              <span className="font-mono text-xs text-muted">
-                {index + 1} / {all.length}
-              </span>
-              <button type="button" onClick={() => dialogRef.current?.close()} className="btn btn-ghost !min-h-10" autoFocus>
-                Cerrar
-              </button>
+              <span className="font-mono text-xs text-muted">{index + 1} / {all.length}</span>
+              <button type="button" onClick={() => dialogRef.current?.close()} className="btn btn-ghost btn-sm" autoFocus>Cerrar</button>
             </div>
             <div className="relative flex items-center justify-center">
               <Image
@@ -83,41 +108,13 @@ export function Gallery({ images }: { images: Sized[] }) {
               />
             </div>
             <div className="flex items-center justify-between gap-3">
-              <button type="button" onClick={() => go(-1)} className="btn btn-ghost !min-h-10" aria-label="Imagen anterior">
-                ←
-              </button>
+              <button type="button" onClick={() => go(-1)} className="btn btn-ghost btn-sm" aria-label="Imagen anterior">←</button>
               <p className="text-center text-sm text-fg-2">{current.caption || current.alt}</p>
-              <button type="button" onClick={() => go(1)} className="btn btn-ghost !min-h-10" aria-label="Imagen siguiente">
-                →
-              </button>
+              <button type="button" onClick={() => go(1)} className="btn btn-ghost btn-sm" aria-label="Imagen siguiente">→</button>
             </div>
           </div>
         )}
       </dialog>
-    </>
-  );
-}
-
-function Thumb({ img, onClick }: { img: Sized; onClick: (e: React.MouseEvent) => void }) {
-  return (
-    <figure>
-      <a
-        href={img.src}
-        onClick={onClick}
-        className="group block overflow-hidden rounded-2xl border border-line bg-surface-2 transition-colors hover:border-line-2"
-        aria-label={`Ampliar: ${img.alt}`}
-      >
-        <Image
-          src={img.src}
-          alt={img.alt}
-          width={img.w}
-          height={img.h}
-          sizes={img.mobile ? '256px' : '(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw'}
-          className={`h-auto w-full transition-transform duration-500 group-hover:scale-[1.015] ${img.pixel ? 'pixelated' : ''}`}
-          unoptimized={img.pixel}
-        />
-      </a>
-      {img.caption && <figcaption className="mt-2 text-sm text-muted">{img.caption}</figcaption>}
-    </figure>
+    </div>
   );
 }

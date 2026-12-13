@@ -34,15 +34,33 @@ Copia `.env.example` a `.env.local` para desarrollo, o agrégala en Vercel → *
 3. Cuando tengas la URL definitiva, agrégala como `NEXT_PUBLIC_SITE_URL` y vuelve a desplegar.
 4. Pon esa URL en tu CV (ver «Actualizar el CV»), en LinkedIn y en tu perfil de GitHub.
 
+## Versión 2 (diciembre de 2026)
+
+Rediseño de la capa visual sobre la misma base de contenido. Lo nuevo:
+
+- **Sistema visual claro** inspirado en las páginas de producto de Apple, con secciones oscuras (`.theme-dark`) para las demos. Los tokens de color tienen los mismos nombres en los dos temas (`app/globals.css`).
+- **Portada** con propuesta de valor, producto estrella en marcos de escritorio y teléfono, franja de datos verificables, mosaicos de proyecto y un **laboratorio de demos** (`components/DemoLab.tsx`) para probar los cuatro proyectos sin salir de la portada. Cada demo se descarga solo cuando alguien llega a esa sección.
+- **Página de proyecto** con encabezado de producto, datos clave, demo en escenario oscuro, índice lateral que sigue la lectura y carrusel de capturas.
+- **Lista de proyectos con filtros** (`components/ProjectFilter.tsx`).
+- **Versión en inglés** en `/en` (`content/en.ts`).
+- **CV nuevos** (diseño, ATS y Word, en español e inglés, más versiones por especialidad). Los enlaces antiguos de `/cv/Andres_…` redirigen al CV nuevo equivalente (`next.config.ts`).
+- Animaciones de entrada ligadas al scroll **solo con CSS**; se desactivan con *reducir movimiento* y nunca bajan la opacidad del texto.
+- Colores, orden y frases cortas de cada proyecto en `content/presentation.ts`.
+- Next.js 16.4.6 (corrige los avisos de seguridad de 16.4.3).
+- **Vidrio líquido** (Liquid Glass, MIT, de github.com/bilalgursen/liquid-glass, copiado en `components/liquid-glass/`) en los botones principales, la tarjeta flotante sobre la captura de Descuke y la lente del selector de demos. Se usa a través de `components/Glass.tsx`, que lo arranca solo después de la primera interacción del visitante, lo omite con «reducir transparencia», «más contraste», ahorro de datos o WebGL por software, y deja el estilo CSS como respaldo. `?glass=force` lo activa en cualquier equipo para probarlo.
+- **Nombre con estilo de pegatina** en Titan One (OFL 1.1, `app/fonts/titan-one-latin-400-normal.woff2`, licencia en `app/fonts/TitanOne-OFL.txt`). Clases `.sticker` (portada, contorno blanco con `::before`) y `.name-brand` (barra de navegación) en `app/globals.css`. El icono «OC» (`components/Mark.tsx` y `app/icon.svg`) usa la misma letra convertida a trazos.
+- Portadas de tipo logotipo: `coverStyle: 'logo'` en `content/projects.ts` muestra la imagen como tarjeta blanca en vez de marco de ventana (lo usa Eminus Notify).
+
 ## Estructura
 
 ```
 app/                      Rutas (App Router)
-  page.tsx                Inicio: hero, proyectos, sobre mí, experiencia, habilidades, contacto
+  page.tsx                Inicio: portada, proyectos, demos, sobre mí, habilidades, contacto y CV
+  en/page.tsx             Resumen en inglés
   proyectos/page.tsx      Lista completa con filtros
   proyectos/[slug]/       Página de cada proyecto (se genera desde content/projects.ts)
   sitemap.ts, robots.ts   SEO
-  fonts/                  Tipografías locales (Instrument Serif, Geist, Geist Mono)
+  fonts/                  Tipografías locales (Instrument Serif, Geist, Geist Mono, Titan One)
 components/               Componentes reutilizables
   demos/DescukeDemo.tsx   Iframe con la demo de Descuke
   demos/SgppDemo.tsx      Recreación interactiva del SGPP (JavaFX)
@@ -77,12 +95,13 @@ tools/
 
 ## Actualizar el CV
 
-El contenido está en `tools/cv/cv_content.js` (las tres versiones: Junior ES, Junior EN y Backend). Para regenerarlas:
+Los CV de `public/cv/` vienen de «02 - CV optimizados/finales». Si los regeneras con otros nombres, actualiza `cvFiles` y `cvVariants` en `content/site.ts`.
+
+El generador anterior sigue en `tools/cv/` (versiones Junior ES, Junior EN y Backend):
 
 ```bash
 npm install --no-save docx
-NO_PHONE=1 node tools/cv/build_cv.js public/cv   # versión para la web, sin teléfono
-CV_PHONE="+52 ..." node tools/cv/build_cv.js cv-privado   # versión con teléfono, para enviar por correo (no se sube a Git)
+node tools/cv/build_cv.js public/cv
 cd public/cv && for f in *.docx; do soffice --headless --convert-to pdf "$f"; done
 ```
 

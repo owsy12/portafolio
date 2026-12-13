@@ -84,8 +84,7 @@ function build(v) {
     spacing: { after: 0 },
     children: [
       run(L.location, { size: 19 }), sep(),
-      // NO_PHONE=1 genera la versión para publicar en la web, sin teléfono
-      ...(process.env.NO_PHONE || !C.phone ? [] : [run(C.phone, { size: 19 }), sep()]),
+      run(C.phone, { size: 19 }), sep(),
       link(C.email, 'mailto:' + C.email),
     ],
   }));
